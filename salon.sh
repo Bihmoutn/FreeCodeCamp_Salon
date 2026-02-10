@@ -7,9 +7,21 @@ LIST_SERVICE=$($PSQL "SELECT * FROM services")
 
 
 MAIN_MENU(){
-  echo -e "Welcome to My Salon, how can I help you?\n"
+  if [[ ! -z $1 ]]
+  then
+    echo -e "\n$1"
+  else
+    echo -e "Welcome to My Salon, how can I help you?\n"
+  fi
   echo $LIST_SERVICE | sed 's/ /\n/g;s/|/) /g'
   read SERVICE_ID_SELECTED
+  
+  case $SERVICE_ID_SELECTED in
+    1) ADD_APPOINTMENT 1 ;;
+    2) ADD_APPOINTMENT 2 ;;
+    3) ADD_APPOINTMENT 3 ;;
+    *) MAIN_MENU "I could not find that service. What would you like today?" ;;
+  esac
 }
 
 ADD_APPOINTMENT(){
@@ -27,19 +39,10 @@ ADD_APPOINTMENT(){
   echo -e "\nWhat time would you like your $SERVICE_NAME, $CUSTOMER_NAME?"
   read SERVICE_TIME
   CUSTOMER_ID=$($PSQL "SELECT customer_id FROM customers WHERE phone='$CUSTOMER_PHONE'")
-  ADD_APPOINTMENTS=$($PSQL "INSERT INTO appointments(customer_id,service_id,time) VALUES($CUSTOMER_ID,$1,'$SERVICE_TIMEE')")
+  ADD_APPOINTMENTS=$($PSQL "INSERT INTO appointments(customer_id,service_id,time) VALUES($CUSTOMER_ID,$1,'$SERVICE_TIME')")
   SERVICE_NAME=$($PSQL "SELECT name FROM services WHERE service_id=$1")
   echo -e "\nI have put you down for a $SERVICE_NAME at $SERVICE_TIME, $CUSTOMER_NAME."
 
+
 }
-
-
 MAIN_MENU
-
-case $SERVICE_ID_SELECTED in
-  1) ADD_APPOINTMENT 1 ;;
-  2) ADD_APPOINTMENT 2 ;;
-  3) ADD_APPOINTMENT 3 ;;
-  *) MAIN_MENU;;
-esac
-

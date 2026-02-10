@@ -173,15 +173,15 @@ ALTER TABLE ONLY public.services ALTER COLUMN service_id SET DEFAULT nextval('pu
 -- Data for Name: appointments; Type: TABLE DATA; Schema: public; Owner: freecodecamp
 --
 
-INSERT INTO public.appointments VALUES (81, '', 64, 1);
-INSERT INTO public.appointments VALUES (87, '', 64, 2);
+INSERT INTO public.appointments VALUES (110, '', 86, 1);
+INSERT INTO public.appointments VALUES (111, '', 86, 2);
 
 
 --
 -- Data for Name: customers; Type: TABLE DATA; Schema: public; Owner: freecodecamp
 --
 
-INSERT INTO public.customers VALUES (64, '555-555-5555', 'Fabio');
+INSERT INTO public.customers VALUES (86, '555-555-5555', 'Fabio');
 
 
 --
@@ -191,27 +191,29 @@ INSERT INTO public.customers VALUES (64, '555-555-5555', 'Fabio');
 INSERT INTO public.services VALUES (1, 'cut');
 INSERT INTO public.services VALUES (2, 'color');
 INSERT INTO public.services VALUES (3, 'perm');
+INSERT INTO public.services VALUES (4, 'style');
+INSERT INTO public.services VALUES (5, 'trim');
 
 
 --
 -- Name: appointments_appointment_id_seq; Type: SEQUENCE SET; Schema: public; Owner: freecodecamp
 --
 
-SELECT pg_catalog.setval('public.appointments_appointment_id_seq', 92, true);
+SELECT pg_catalog.setval('public.appointments_appointment_id_seq', 129, true);
 
 
 --
 -- Name: customers_customer_id_seq; Type: SEQUENCE SET; Schema: public; Owner: freecodecamp
 --
 
-SELECT pg_catalog.setval('public.customers_customer_id_seq', 72, true);
+SELECT pg_catalog.setval('public.customers_customer_id_seq', 101, true);
 
 
 --
 -- Name: services_service_id_seq; Type: SEQUENCE SET; Schema: public; Owner: freecodecamp
 --
 
-SELECT pg_catalog.setval('public.services_service_id_seq', 3, true);
+SELECT pg_catalog.setval('public.services_service_id_seq', 5, true);
 
 
 --
